@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cours de Baptême — Vases d'Honneur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1:#005C50; --g2:#007A6B; --g3:#00A693;
+  --sky:#E0F2EF; --gold:#C8A800; --gold2:#E8C840;
+  --white:#FFF; --bg:#F0F7F5; --card:#FFF;
+  --border:#B8D8D3; --text:#1A2A28; --muted:#5A7A75;
+  --red:#E05050; --orange:#E07830; --green:#2E9E6B;
+  --radius:18px; --shadow:0 4px 30px rgba(0,90,80,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:5.5rem}
+
+.app-header{background:linear-gradient(160deg,var(--g1),var(--g2) 60%,var(--g3));padding:1.3rem 1.2rem 1.1rem;text-align:center;position:sticky;top:0;z-index:50;box-shadow:0 6px 30px rgba(0,90,80,0.3)}
+.header-top{display:flex;align-items:center;justify-content:center;gap:0.9rem;margin-bottom:0.5rem}
+.logo-wrap{position:relative;width:52px;height:52px;flex-shrink:0}
+.logo-circle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--g1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;border:2.5px solid rgba(255,255,255,0.4);cursor:pointer;box-shadow:0 4px 15px rgba(200,168,0,0.4);overflow:hidden}
+.logo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.header-church{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold2)}
+.header-sub{font-size:0.62rem;color:rgba(255,255,255,0.7)}
+.header-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:#fff}
+.header-desc{font-size:0.65rem;color:rgba(255,255,255,0.65);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.15rem}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;box-shadow:0 -4px 25px rgba(0,90,80,0.1);z-index:50}
+.nav-tab{flex:1;padding:0.7rem 0.3rem 0.5rem;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:500;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0.25rem;border-top:2.5px solid transparent;transition:all 0.2s}
+.nav-tab .icon{font-size:1.25rem}
+.nav-tab.active{color:var(--g2);border-top-color:var(--g2);font-weight:700}
+
+.page{display:none;padding:1.2rem;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1rem;border:1px solid rgba(0,120,107,0.06)}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--g1);margin-bottom:1.1rem;display:flex;align-items:center;gap:0.5rem}
+
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-bottom:1rem}
+.stat-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 0.4rem;text-align:center;border:1px solid rgba(0,120,107,0.06)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--g2);line-height:1}
+.stat-lbl{font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-top:0.3rem}
+
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.72rem;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.45rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--text);outline:none;transition:all 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(0,120,107,0.12);background:var(--white)}
+.form-group textarea{resize:vertical;min-height:90px}
+
+.photo-upload{display:flex;flex-direction:column;align-items:center;gap:0.7rem;margin-bottom:1.3rem}
+.photo-preview{width:90px;height:90px;border-radius:50%;background:var(--sky);border:2.5px dashed var(--g2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden;cursor:pointer}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-btn{font-size:0.78rem;color:var(--g2);font-weight:600;background:var(--sky);border:1.5px solid var(--border);border-radius:10px;padding:0.4rem 1.1rem;cursor:pointer}
+
+.btn{width:100%;padding:0.95rem;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.btn-primary{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 6px 20px rgba(0,120,107,0.35)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--g1)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-sm{width:auto;padding:0.45rem 1rem;font-size:0.78rem;border-radius:10px}
+.btn-danger{background:rgba(224,80,80,0.08);color:var(--red);border:1.5px solid rgba(224,80,80,0.2)}
+.btn-edit{background:rgba(0,120,107,0.08);color:var(--g2);border:1.5px solid rgba(0,120,107,0.2)}
+
+.search-bar{display:flex;align-items:center;gap:0.7rem;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:0.7rem 1.1rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.search-bar input{flex:1;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--text);outline:none}
+
+.membre-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;margin-bottom:0.8rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:transform 0.15s;border:1px solid rgba(0,120,107,0.06);border-left:4px solid var(--border)}
+.membre-card:active{transform:scale(0.98)}
+.membre-card.regulier{border-left-color:var(--green)}
+.membre-card.irregulier{border-left-color:var(--orange)}
+.membre-card.absent{border-left-color:var(--red)}
+.membre-avatar{width:50px;height:50px;border-radius:50%;background:var(--sky);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:var(--g2);overflow:hidden}
+.membre-avatar img{width:100%;height:100%;object-fit:cover}
+.membre-info{flex:1;min-width:0}
+.membre-nom{font-weight:700;font-size:0.92rem}
+.membre-meta{font-size:0.72rem;color:var(--muted);margin-top:0.15rem}
+
+.badge{font-size:0.62rem;font-weight:700;padding:0.2rem 0.65rem;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;flex-shrink:0}
+.badge-green{background:rgba(46,158,107,0.12);color:var(--green)}
+.badge-orange{background:rgba(224,120,48,0.12);color:var(--orange)}
+.badge-red{background:rgba(224,80,80,0.12);color:var(--red)}
+.badge-blue{background:rgba(0,120,107,0.12);color:var(--g2)}
+
+.session-header{background:linear-gradient(135deg,var(--g1),var(--g3));border-radius:var(--radius);padding:1rem 1.2rem;color:#fff;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,90,80,0.25)}
+.presence-row{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:0.9rem 1rem;margin-bottom:0.7rem;display:flex;align-items:center;gap:0.9rem}
+.presence-name{flex:1;font-size:0.9rem;font-weight:600}
+.presence-btns{display:flex;gap:0.4rem}
+.p-btn{border:1.5px solid var(--border);background:none;border-radius:10px;padding:0.4rem 0.75rem;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.15s}
+.p-btn.present{background:rgba(46,158,107,0.15);border-color:var(--green);color:var(--green)}
+.p-btn.absent{background:rgba(224,80,80,0.15);border-color:var(--red);color:var(--red)}
+
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.modal-bg.open{display:flex}
+.modal-sheet{background:var(--white);border-radius:24px 24px 0 0;width:100%;max-height:92vh;overflow-y:auto;padding:1.5rem 1.2rem 2.5rem;animation:slideUp 0.35s cubic-bezier(0.34,1.3,0.64,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.modal-handle{width:44px;height:5px;background:var(--border);border-radius:3px;margin:0 auto 1.3rem}
+.profil-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.profil-avatar{width:70px;height:70px;border-radius:50%;background:var(--sky);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:var(--g2);border:3px solid var(--g2);flex-shrink:0}
+.profil-avatar img{width:100%;height:100%;object-fit:cover}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:1rem}
+.info-item label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;display:block;margin-bottom:0.2rem}
+.info-item span{font-size:0.88rem;font-weight:500}
+.hist-row{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem}
+.hist-row:last-child{border-bottom:none}
+.progress-bar{height:8px;background:var(--border);border-radius:4px;margin:0.5rem 0 1rem;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.5s ease}
+
+/* Boutons d'action profil */
+.action-btns{display:flex;gap:0.6rem;margin-top:1.5rem}
+
+.toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g1);color:#fff;padding:0.8rem 1.6rem;border-radius:30px;font-size:0.85rem;font-weight:600;opacity:0;transition:all 0.3s;z-index:300;white-space:nowrap;box-shadow:0 6px 25px rgba(0,0,0,0.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.sync-bar{text-align:center;font-size:0.75rem;padding:0.5rem;border-radius:10px;margin-bottom:0.8rem;font-weight:500}
+.sync-ok{background:rgba(0,140,122,0.1);color:var(--g2)}
+.sync-err{background:rgba(224,80,80,0.1);color:var(--red)}
+.sync-load{background:rgba(200,168,0,0.1);color:var(--gold)}
+
+.hero-card{background:linear-gradient(135deg,var(--g1),var(--g3));border-radius:var(--radius);padding:1.4rem;margin-bottom:1rem;color:#fff;box-shadow:0 8px 30px rgba(0,90,80,0.3)}
+.hero-verse{font-style:italic;font-size:0.82rem;opacity:0.85;line-height:1.6;margin-bottom:0.8rem}
+.hero-ref{font-size:0.7rem;opacity:0.65;font-weight:600;letter-spacing:0.1em}
+
+.edit-section{background:var(--sky);border-radius:14px;padding:1rem;margin-bottom:1rem;border:1.5px solid var(--border)}
+.edit-title{font-size:0.75rem;font-weight:700;color:var(--g1);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.4rem}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty-state .icon{font-size:3rem;margin-bottom:0.7rem;display:block}
+.empty-state p{font-size:0.9rem}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash" style="
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(160deg,#005C50 0%,#007A6B 60%,#00A693 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;text-align:center;
+  animation:splashOut 0.6s ease 3s forwards;
+">
+  <!-- Cercles décoratifs -->
+  <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);top:-80px;right:-80px;animation:rotate 20s linear infinite"></div>
+  <div style="position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(200,168,0,0.2);bottom:-50px;left:-50px;animation:rotate 15s linear infinite reverse"></div>
+
+  <!-- Logo -->
+  <div style="
+    width:90px;height:90px;border-radius:50%;
+    background:linear-gradient(135deg,#C8A800,#E8C840);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:2rem;color:#005C50;
+    border:3px solid rgba(255,255,255,0.3);
+    box-shadow:0 8px 30px rgba(200,168,0,0.5);
+    margin-bottom:1.5rem;
+    animation:logoIn 0.8s cubic-bezier(0.34,1.3,0.64,1) 0.3s both;
+  " id="splash-logo">VH</div>
+
+  <!-- Nom église -->
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-size:1.6rem;font-weight:700;color:#fff;
+    line-height:1.3;margin-bottom:0.4rem;
+    animation:fadeInUp 0.8s ease 0.8s both;
+  ">Vases d'Honneur</div>
+
+  <div style="
+    font-size:0.78rem;color:rgba(255,255,255,0.7);
+    letter-spacing:0.15em;text-transform:uppercase;
+    margin-bottom:0.3rem;
+    animation:fadeInUp 0.8s ease 1s both;
+  ">Assemblée Grâce Excellente</div>
+
+  <div style="
+    font-size:0.72rem;color:rgba(255,255,255,0.6);
+    letter-spacing:0.1em;
+    margin-bottom:2rem;
+    animation:fadeInUp 0.8s ease 1.1s both;
+  ">Yopougon Sideci</div>
+
+  <!-- Séparateur -->
+  <div style="
+    width:60px;height:2px;
+    background:linear-gradient(90deg,transparent,#C8A800,transparent);
+    margin-bottom:1.5rem;
+    animation:expand 1s ease 1.3s both;
+  "></div>
+
+  <!-- Titre app -->
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-size:1.1rem;font-weight:700;
+    color:#E8C840;margin-bottom:1rem;
+    animation:fadeInUp 0.8s ease 1.4s both;
+  ">✝ Cours de Baptême</div>
+
+  <!-- Verset -->
+  <div style="
+    font-style:italic;font-size:0.82rem;
+    color:rgba(255,255,255,0.8);line-height:1.6;
+    max-width:280px;margin-bottom:0.5rem;
+    animation:fadeInUp 0.8s ease 1.6s both;
+  ">"Repentez-vous, et que chacun de vous soit baptisé au nom de Jésus-Christ"</div>
+  <div style="
+    font-size:0.68rem;color:rgba(255,255,255,0.5);
+    font-weight:600;letter-spacing:0.1em;
+    animation:fadeInUp 0.8s ease 1.8s both;
+  ">Actes 2 : 38</div>
+
+  <!-- Loader -->
+  <div style="
+    position:absolute;bottom:2.5rem;
+    display:flex;gap:0.5rem;
+    animation:fadeInUp 0.8s ease 2s both;
+  ">
+    <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);animation:pulse 1.2s ease-in-out 0s infinite"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);animation:pulse 1.2s ease-in-out 0.2s infinite"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);animation:pulse 1.2s ease-in-out 0.4s infinite"></div>
+  </div>
+</div>
+
+<style>
+@keyframes splashOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.05);pointer-events:none;visibility:hidden}}
+@keyframes logoIn{from{opacity:0;transform:scale(0.3) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes expand{from{width:0}to{width:60px}}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.4}50%{transform:scale(1.3);opacity:1}}
+</style>
+
+<script>
+setTimeout(()=>{
+  const splash=document.getElementById('splash');
+  if(splash){
+    splash.style.animation='splashOut 0.6s ease forwards';
+    setTimeout(()=>{
+      splash.style.display='none';
+      document.getElementById('login-screen').style.display='flex';
+    },600);
+  }
+},3000);
+</script>
+
+<!-- Login Screen -->
+<div id="login-screen" style="
+  display:none;position:fixed;inset:0;z-index:9998;
+  background:linear-gradient(160deg,#005C50,#007A6B 60%,#00A693);
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;
+">
+  <div style="width:100%;max-width:360px">
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:2rem">
+      <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#C8A800,#E8C840);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.6rem;color:#005C50;margin:0 auto 1rem;box-shadow:0 8px 30px rgba(200,168,0,0.4)">VH</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff">Cours de Baptême</div>
+      <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);margin-top:0.3rem">Vases d'Honneur · Yopougon Sideci</div>
+    </div>
+
+    <!-- Onglets -->
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.2rem;background:rgba(255,255,255,0.1);border-radius:14px;padding:0.3rem;">
+      <button id="tab-resp" onclick="showLoginTab('responsable')" style="flex:1;padding:0.65rem;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;background:#fff;color:#005C50;box-shadow:0 2px 8px rgba(0,0,0,0.15);transition:all .2s;">👑 Responsable</button>
+      <button id="tab-memb" onclick="showLoginTab('membre')" style="flex:1;padding:0.65rem;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;background:transparent;color:rgba(255,255,255,0.8);transition:all .2s;">👤 Membre</button>
+    </div>
+
+    <!-- Box Responsable -->
+    <div id="box-responsable" style="background:rgba(255,255,255,0.1);border-radius:20px;padding:1.8rem;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2)">
+      <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.2rem;text-align:center">🔐 Accès responsable</div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Code d'accès</div>
+        <input type="password" id="login-code" placeholder="••••••••••"
+          style="width:100%;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:12px;padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:#fff;outline:none;letter-spacing:0.1em"
+          onkeydown="if(event.key==='Enter') validerCode()">
+      </div>
+      <div id="login-error" style="display:none;background:rgba(217,79,79,0.2);border:1px solid rgba(217,79,79,0.4);border-radius:10px;padding:0.6rem 1rem;font-size:0.82rem;color:#ffaaaa;text-align:center;margin-bottom:1rem">
+        ❌ Code incorrect. Veuillez réessayer.
+      </div>
+      <button onclick="validerCode()" style="width:100%;padding:0.95rem;border:none;border-radius:14px;background:linear-gradient(135deg,#C8A800,#E8C840);color:#005C50;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(200,168,0,0.4);">🔓 Accéder</button>
+    </div>
+
+    <!-- Box Membre -->
+    <div id="box-membre" style="display:none;background:rgba(255,255,255,0.1);border-radius:20px;padding:1.8rem;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);text-align:center;">
+      <div style="font-size:2rem;margin-bottom:0.8rem">✝️</div>
+      <p style="color:rgba(255,255,255,0.85);font-size:0.9rem;margin-bottom:1.5rem;line-height:1.6;">Inscris-toi au cours de baptême ou consulte la liste des catéchumènes.</p>
+      <button onclick="accederEspaceMembre()" style="width:100%;padding:0.95rem;border:none;border-radius:14px;background:linear-gradient(135deg,#C8A800,#E8C840);color:#005C50;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(200,168,0,0.4);">Entrer dans l'espace membre →</button>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem;font-size:0.7rem;color:rgba(255,255,255,0.4)">✝ Vases d'Honneur · Assemblée Grâce Excellente</div>
+  </div>
+</div>
+
+<!-- ESPACE MEMBRE -->
+<div id="app-membre" style="display:none;">
+  <div class="app-header">
+    <div class="header-top">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#C8A800,#E8C840);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;color:#005C50;">VH</div>
+      <div>
+        <div class="header-church">Vases d'Honneur</div>
+        <div class="header-sub">Cours de Baptême</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:1.2rem;">
+    <!-- Onglets membre -->
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.2rem;background:#fff;border-radius:14px;padding:0.3rem;box-shadow:0 2px 10px rgba(0,90,80,0.08);">
+      <button id="mtab-liste" onclick="showMembreTab('liste')" style="flex:1;padding:0.65rem;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;transition:all .2s;">👥 Les membres</button>
+      <button id="mtab-inscription" onclick="showMembreTab('inscription')" style="flex:1;padding:0.65rem;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;background:transparent;color:var(--muted);transition:all .2s;">📝 S'inscrire</button>
+    </div>
+
+    <!-- VUE LISTE -->
+    <div id="mvue-liste">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="msearch" placeholder="Rechercher un catéchumène…" oninput="filterMembrePublic()">
+      </div>
+      <div id="membres-publics"></div>
+    </div>
+
+    <!-- VUE INSCRIPTION -->
+    <div id="mvue-inscription" style="display:none;">
+      <div id="inscription-form-wrap">
+        <div class="card">
+          <div class="card-title">📝 Mon inscription</div>
+
+          <div class="form-group">
+            <label>N° d'inscription</label>
+            <input type="text" id="ins-numero" placeholder="Ex: 001 (optionnel)">
+          </div>
+          <div class="form-group">
+            <label>Nom et prénoms *</label>
+            <input type="text" id="ins-nom" placeholder="Nom Prénom">
+          </div>
+          <div class="form-group">
+            <label>🌍 Ethnie</label>
+            <input type="text" id="ins-ethnie" placeholder="Ex: Bété, Dioula, Baoulé…">
+          </div>
+          <div class="form-group">
+            <label>🕊️ Baptisé ou non baptisé</label>
+            <select id="ins-baptise">
+              <option value="Non baptisé">⭕ Non baptisé</option>
+              <option value="Baptisé">🕊️ Baptisé</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>🎓 Niveau scolaire</label>
+            <select id="ins-niveau">
+              <option value="">— Sélectionner —</option>
+              <option value="Sans diplôme">Sans diplôme</option>
+              <option value="Primaire">Primaire</option>
+              <option value="Collège (BEPC)">Collège (BEPC)</option>
+              <option value="Lycée (BAC)">Lycée (BAC)</option>
+              <option value="BTS / DUT">BTS / DUT</option>
+              <option value="Licence">Licence</option>
+              <option value="Master">Master</option>
+              <option value="Doctorat">Doctorat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>💼 Profession</label>
+            <input type="text" id="ins-profession" placeholder="Ex: Enseignant, Commerçant…">
+          </div>
+          <div class="form-group">
+            <label>📍 Secteur</label>
+            <input type="text" id="ins-secteur" placeholder="Ex: Yopougon Siporex, Attié…">
+          </div>
+          <div class="form-group">
+            <label>💍 Situation matrimoniale</label>
+            <select id="ins-situation">
+              <option value="">— Sélectionner —</option>
+              <option value="Célibataire">💛 Célibataire</option>
+              <option value="Fiancé(e)">💍 Fiancé(e)</option>
+              <option value="Marié(e)">💒 Marié(e)</option>
+              <option value="Divorcé(e)">💔 Divorcé(e)</option>
+              <option value="Veuf/Veuve">🖤 Veuf/Veuve</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📞 N° de cellule (téléphone) *</label>
+            <input type="tel" id="ins-tel" placeholder="07 XX XX XX XX">
+          </div>
+          <div class="form-group">
+            <label>📋 Contacts (personne à prévenir)</label>
+            <input type="text" id="ins-contacts" placeholder="Nom + téléphone du contact">
+          </div>
+          <div class="form-group">
+            <label>Date de naissance</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:0.5rem">
+              <input type="number" id="ins-jour" placeholder="Jour" min="1" max="31">
+              <input type="number" id="ins-mois" placeholder="Mois" min="1" max="12">
+              <input type="number" id="ins-annee" placeholder="Année" min="1924" max="2024">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Église / Quartier</label>
+            <input type="text" id="ins-eglise" placeholder="Ex: EPBOMI Koute…">
+          </div>
+          <div class="form-group">
+            <label>Motivation au baptême</label>
+            <textarea id="ins-raison" placeholder="Pourquoi souhaitez-vous être baptisé ?"></textarea>
+          </div>
+          <button class="btn btn-primary" id="btn-inscrire" onclick="inscrireMembre()">✝ S'inscrire au cours</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showLoginTab(tab){
+  const isResp = tab === 'responsable';
+  document.getElementById('tab-resp').style.background = isResp ? '#fff' : 'transparent';
+  document.getElementById('tab-resp').style.color = isResp ? '#005C50' : 'rgba(255,255,255,0.8)';
+  document.getElementById('tab-memb').style.background = !isResp ? '#fff' : 'transparent';
+  document.getElementById('tab-memb').style.color = !isResp ? '#005C50' : 'rgba(255,255,255,0.8)';
+  document.getElementById('box-responsable').style.display = isResp ? 'block' : 'none';
+  document.getElementById('box-membre').style.display = !isResp ? 'block' : 'none';
+}
+
+function accederEspaceMembre(){
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-membre').style.display = 'block';
+  loadMembresPublics();
+}
+
+function showMembreTab(tab){
+  const isListe = tab === 'liste';
+  document.getElementById('mtab-liste').style.background = isListe ? 'linear-gradient(135deg,#005C50,#007A6B)' : 'transparent';
+  document.getElementById('mtab-liste').style.color = isListe ? '#fff' : '#5A7A75';
+  document.getElementById('mtab-inscription').style.background = !isListe ? 'linear-gradient(135deg,#005C50,#007A6B)' : 'transparent';
+  document.getElementById('mtab-inscription').style.color = !isListe ? '#fff' : '#5A7A75';
+  document.getElementById('mvue-liste').style.display = isListe ? 'block' : 'none';
+  document.getElementById('mvue-inscription').style.display = !isListe ? 'block' : 'none';
+}
+
+function validerCode(){
+  const code = document.getElementById('login-code').value;
+  const erreur = document.getElementById('login-error');
+  if(code === 'Jesus@'){
+    document.getElementById('login-screen').style.display = 'none';
+    erreur.style.display = 'none';
+  } else {
+    erreur.style.display = 'block';
+    document.getElementById('login-code').value = '';
+    document.getElementById('login-code').focus();
+  }
+}
+
+// Charger membres pour la vue publique
+async function loadMembresPublics(){
+  const container = document.getElementById('membres-publics');
+  container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--muted)">⏳ Chargement…</div>';
+  try {
+    const resp = await fetch('https://firestore.googleapis.com/v1/projects/bapteme-vases/databases/(default)/documents/vases_membres');
+    const data = await resp.json();
+    if(!data.documents || !data.documents.length){
+      container.innerHTML = '<div class="empty-state"><span class="icon">👥</span><p>Aucun catéchumène inscrit</p></div>';
+      return;
+    }
+    const list = data.documents.map(d => {
+      const f = d.fields || {};
+      return { nom: f.nom?.stringValue || '—', tel: f.tel?.stringValue || '' };
+    });
+    container.innerHTML = list.map(m => {
+      const initiales = m.nom.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      return `<div class="membre-card" style="cursor:default;">
+        <div class="membre-avatar">${initiales}</div>
+        <div class="membre-info">
+          <div class="membre-nom">${m.nom}</div>
+          <div class="membre-meta">Catéchumène</div>
+        </div>
+      </div>`;
+    }).join('');
+  } catch(e){
+    container.innerHTML = '<div class="empty-state"><span class="icon">⚠️</span><p>Erreur de chargement</p></div>';
+  }
+}
+
+function filterMembrePublic(){
+  const q = document.getElementById('msearch').value.toLowerCase();
+  document.querySelectorAll('#membres-publics .membre-card').forEach(card => {
+    const nom = card.querySelector('.membre-nom')?.textContent?.toLowerCase() || '';
+    card.style.display = nom.includes(q) ? '' : 'none';
+  });
+}
+
+async function inscrireMembre(){
+  const numero    = document.getElementById('ins-numero').value.trim();
+  const nom       = document.getElementById('ins-nom').value.trim();
+  const ethnie    = document.getElementById('ins-ethnie').value.trim();
+  const baptise   = document.getElementById('ins-baptise').value;
+  const niveau    = document.getElementById('ins-niveau').value;
+  const profession= document.getElementById('ins-profession').value.trim();
+  const secteur   = document.getElementById('ins-secteur').value.trim();
+  const situation = document.getElementById('ins-situation').value;
+  const tel       = document.getElementById('ins-tel').value.trim();
+  const contacts  = document.getElementById('ins-contacts').value.trim();
+  const jour      = document.getElementById('ins-jour').value;
+  const mois      = document.getElementById('ins-mois').value;
+  const annee     = document.getElementById('ins-annee').value;
+  const eglise    = document.getElementById('ins-eglise').value.trim();
+  const raison    = document.getElementById('ins-raison').value.trim();
+  const ddn = (jour && mois && annee) ? `${annee}-${String(mois).padStart(2,'0')}-${String(jour).padStart(2,'0')}` : '';
+
+  if(!nom){ alert('Le nom est obligatoire !'); return; }
+  if(!tel){ alert('Le numéro de cellule est obligatoire !'); return; }
+
+  document.getElementById('btn-inscrire').textContent = '⏳ Inscription en cours…';
+  try {
+    const newMembre = {
+      id: Date.now(),
+      numero, nom, ethnie, baptise, niveau, profession, secteur,
+      situationMatri: situation, tel, contacts, ddn, eglise, raison,
+      dateInscription: new Date().toISOString(),
+      presences: []
+    };
+    const ok = await fbSave('vases_membres', newMembre);
+    if(ok){
+      document.getElementById('inscription-form-wrap').innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div style="font-size:3rem;margin-bottom:0.8rem">🎉</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:0.5rem">Inscription réussie !</div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem">Bienvenue <strong>${nom}</strong> dans le cours de baptême !</p>
+          <button class="btn btn-primary" onclick="showMembreTab('liste');loadMembresPublics();">👥 Voir les membres</button>
+        </div>`;
+    } else {
+      alert('Erreur lors de l\'inscription. Réessayez.');
+    }
+  } catch(e){ alert('Erreur. Réessayez.'); }
+  document.getElementById('btn-inscrire').textContent = '✝ S\'inscrire au cours';
+}
+</script>
+
+<!-- Header -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-circle" id="logo-circle" onclick="document.getElementById('logo-input').click()">
+        <span id="logo-text">VH</span>
+        <img id="logo-img" src="" style="display:none;position:absolute;top:0;left:0;width:52px;height:52px;border-radius:50%">
+      </div>
+    </div>
+    <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="chargerLogo(this)">
+    <div>
+      <div class="header-church">Vases d'Honneur</div>
+      <div class="header-sub">Assemblée Grâce Excellente · Yopougon Sideci</div>
+    </div>
+  </div>
+  <div class="header-title">Cours de Baptême</div>
+  <div class="header-desc">Gestion · 🔥 Firebase</div>
+</div>
+
+<!-- ACCUEIL -->
+<div class="page active" id="page-accueil">
+  <br>
+  <div id="sync-status" class="sync-bar sync-load">⏳ Connexion à Firebase...</div>
+  <div class="hero-card">
+    <div class="hero-verse">"Repentez-vous, et que chacun de vous soit baptisé au nom de Jésus-Christ, pour le pardon de vos péchés."</div>
+    <div class="hero-ref">✝ Actes 2 : 38</div>
+    <button class="btn btn-gold" style="margin-top:1rem" onclick="demarrerPresence()">✓ Faire l'appel maintenant</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Inscrits</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-sessions">0</div><div class="stat-lbl">Séances</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-reguliers">0</div><div class="stat-lbl">Réguliers</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">✝ Dernières inscriptions</div>
+    <div id="recents-list"><div class="empty-state"><span class="icon">🕊️</span><p>Aucune inscription</p></div></div>
+  </div>
+</div>
+
+<!-- INSCRIPTION -->
+<div class="page" id="page-inscription">
+  <br>
+  <div class="card">
+    <div class="card-title">✝ Nouvelle inscription</div>
+    <div class="photo-upload">
+      <div class="photo-preview" id="photo-preview" onclick="document.getElementById('photo-input2').click()">📷</div>
+      <button class="photo-btn" onclick="document.getElementById('photo-input2').click()">Ajouter une photo</button>
+      <input type="file" id="photo-input2" accept="image/*" capture="user" style="display:none" onchange="chargerPhoto(this)">
+    </div>
+    <div class="form-group"><label>N° d'inscription</label><input type="text" id="f-numero" placeholder="Ex: 001"></div>
+    <div class="form-group"><label>Nom et prénoms *</label><input type="text" id="f-nom" placeholder="Nom Prénom"></div>
+    <div class="form-group"><label>🌍 Ethnie</label><input type="text" id="f-ethnie" placeholder="Ex: Bété, Dioula, Baoulé…"></div>
+    <div class="form-group">
+      <label>🕊️ Baptisé ou non baptisé</label>
+      <select id="f-baptise">
+        <option value="Non baptisé">⭕ Non baptisé</option>
+        <option value="Baptisé">🕊️ Baptisé</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>🎓 Niveau scolaire</label>
+      <select id="f-niveau">
+        <option value="">— Sélectionner —</option>
+        <option value="Sans diplôme">Sans diplôme</option>
+        <option value="Primaire">Primaire</option>
+        <option value="Collège (BEPC)">Collège (BEPC)</option>
+        <option value="Lycée (BAC)">Lycée (BAC)</option>
+        <option value="BTS / DUT">BTS / DUT</option>
+        <option value="Licence">Licence</option>
+        <option value="Master">Master</option>
+        <option value="Doctorat">Doctorat</option>
+      </select>
+    </div>
+    <div class="form-group"><label>💼 Profession</label><input type="text" id="f-profession" placeholder="Ex: Enseignant, Commerçant…"></div>
+    <div class="form-group"><label>📍 Secteur</label><input type="text" id="f-secteur" placeholder="Ex: Yopougon Siporex, Attié…"></div>
+    <div class="form-group">
+      <label>💍 Situation matrimoniale</label>
+      <select id="f-situation">
+        <option value="">— Sélectionner —</option>
+        <option value="Célibataire">💛 Célibataire</option>
+        <option value="Fiancé(e)">💍 Fiancé(e)</option>
+        <option value="Marié(e)">💒 Marié(e)</option>
+        <option value="Divorcé(e)">💔 Divorcé(e)</option>
+        <option value="Veuf/Veuve">🖤 Veuf/Veuve</option>
+      </select>
+    </div>
+    <div class="form-group"><label>📞 N° de cellule (téléphone) *</label><input type="tel" id="f-tel" placeholder="07 XX XX XX XX"></div>
+    <div class="form-group"><label>📋 Contacts (personne à prévenir)</label><input type="text" id="f-contacts" placeholder="Nom + téléphone du contact"></div>
+    <div class="form-group">
+      <label>Date de naissance</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:0.5rem">
+        <input type="number" id="f-jour" placeholder="Jour" min="1" max="31">
+        <input type="number" id="f-mois" placeholder="Mois" min="1" max="12">
+        <input type="number" id="f-annee" placeholder="Année" min="1924" max="2024">
+      </div>
+    </div>
+    <div class="form-group"><label>Église / Quartier</label><input type="text" id="f-eglise" placeholder="ex: Yopougon Sideci"></div>
+    <div class="form-group"><label>Pourquoi veux-tu te faire baptiser ?</label><textarea id="f-raison" placeholder="Laisse la personne s'exprimer librement…"></textarea></div>
+    <button class="btn btn-primary" onclick="inscrire()">✓ Enregistrer l'inscription</button>
+  </div>
+</div>
+
+<!-- MEMBRES -->
+<div class="page" id="page-membres">
+  <br>
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" id="search-input" placeholder="Rechercher un catéchumène…" oninput="filtrerMembres()">
+  </div>
+  <div id="membres-list"><div class="empty-state"><span class="icon">🕊️</span><p>Chargement...</p></div></div>
+</div>
+
+<!-- PRÉSENCE -->
+<div class="page" id="page-presence">
+  <br>
+  <div class="card">
+    <div class="card-title">📅 Créer une séance</div>
+    <div class="form-group"><label>Date</label><input type="date" id="p-date"></div>
+    <div class="form-group"><label>Thème / Titre</label><input type="text" id="p-theme" placeholder="ex: Introduction au baptême"></div>
+    <button class="btn btn-primary" onclick="creerSession()">Ouvrir cette séance</button>
+  </div>
+  <div id="session-active" style="display:none">
+    <div class="session-header">
+      <div>
+        <div style="font-size:0.78rem;opacity:0.75" id="sess-date-lbl"></div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.05rem" id="sess-theme-lbl"></div>
+      </div>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:none" onclick="cloturerSession()">Clôturer ✓</button>
+    </div>
+    <div id="appel-list"></div>
+  </div>
+  <div class="card-title" style="margin-top:1rem">📋 Historique</div>
+  <div id="hist-sessions-list"><div class="empty-state"><span class="icon">📋</span><p>Aucune séance</p></div></div>
+</div>
+
+<!-- Bottom nav -->
+<div class="bottom-nav">
+  <button class="nav-tab active" onclick="goPage('accueil',this)"><span class="icon">🏠</span>Accueil</button>
+  <button class="nav-tab" onclick="goPage('inscription',this)"><span class="icon">➕</span>Inscrire</button>
+  <button class="nav-tab" onclick="goPage('membres',this)"><span class="icon">👥</span>Membres</button>
+  <button class="nav-tab" onclick="goPage('presence',this)"><span class="icon">📋</span>Présence</button>
+</div>
+
+<!-- Modal profil -->
+<div class="modal-bg" id="profil-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="profil-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAqbarJ_BdUoPOfpyJe5k4sAZiRg5kl3mw",
+  authDomain: "vases-bapteme.firebaseapp.com",
+  projectId: "vases-bapteme",
+  storageBucket: "vases-bapteme.firebasestorage.app",
+  messagingSenderId: "494766634098",
+  appId: "1:494766634098:web:6672603300962134d5beeb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const COL = { membres:'bap_membres', sessions:'bap_sessions' };
+
+let membres=[], sessions=[], sessionEnCours=null, photoData=null;
+
+// ── Firebase ──────────────────────────────────────────────────────────
+async function fbSave(col,obj){
+  try{ await setDoc(doc(db,col,String(obj.id)),obj); return true; }
+  catch(e){ console.error(e); showToast('❌ Erreur Firebase'); return false; }
+}
+async function fbDelete(col,id){
+  try{ await deleteDoc(doc(db,col,String(id))); }catch(e){console.error(e);}
+}
+async function fbLoad(col){
+  try{ const s=await getDocs(collection(db,col)); return s.docs.map(d=>d.data()); }
+  catch(e){ console.error(e); return []; }
+}
+async function chargerDonnees(){
+  membres  = await fbLoad(COL.membres);
+  sessions = await fbLoad(COL.sessions);
+  renderAccueil();
+  renderMembres();
+  renderHistSessions();
+}
+async function init(){
+  setSyncStatus('load','⏳ Connexion à Firebase...');
+  try{
+    await chargerDonnees();
+    setSyncStatus('ok','🔥 Connecté à Firebase ✓');
+    setTimeout(()=>{ const s=document.getElementById('sync-status'); if(s) s.style.display='none'; },3000);
+    setInterval(chargerDonnees, 30000);
+  }catch(e){ setSyncStatus('err','❌ Erreur — vérifiez votre connexion'); }
+  const logo=localStorage.getItem('bap_logo');
+  if(logo) afficherLogo(logo);
+}
+function setSyncStatus(type,msg){
+  const el=document.getElementById('sync-status'); if(!el) return;
+  el.textContent=msg;
+  el.className='sync-bar '+(type==='ok'?'sync-ok':type==='err'?'sync-err':'sync-load');
+  el.style.display='block';
+}
+
+// ── Navigation ────────────────────────────────────────────────────────
+window.goPage=function(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='membres') renderMembres();
+  if(id==='accueil') renderAccueil();
+  if(id==='presence') renderHistSessions();
+}
+
+// ── Logo ──────────────────────────────────────────────────────────────
+window.chargerLogo=function(input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{ localStorage.setItem('bap_logo',e.target.result); afficherLogo(e.target.result); };
+  r.readAsDataURL(file);
+}
+function afficherLogo(data){
+  const img=document.getElementById('logo-img');
+  const txt=document.getElementById('logo-text');
+  img.src=data; img.style.display='block'; txt.style.display='none';
+}
+
+// ── Photo ─────────────────────────────────────────────────────────────
+window.chargerPhoto=function(input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{ photoData=e.target.result; document.getElementById('photo-preview').innerHTML=`<img src="${photoData}">`; };
+  r.readAsDataURL(file);
+}
+
+// ── Inscription ───────────────────────────────────────────────────────
+window.inscrire=async function(){
+  const nom=document.getElementById('f-nom').value.trim();
+  if(!nom){showToast('⚠ Veuillez saisir le nom');return;}
+  const tel=document.getElementById('f-tel').value.trim();
+  if(!tel){showToast('⚠ Le numéro de cellule est obligatoire');return;}
+  const j=document.getElementById('f-jour').value;
+  const mo=document.getElementById('f-mois').value;
+  const a=document.getElementById('f-annee').value;
+  const ddn=j&&mo&&a?`${a}-${String(mo).padStart(2,'0')}-${String(j).padStart(2,'0')}`:'';
+  const membre={
+    id:Date.now(), nom,
+    numero:document.getElementById('f-numero').value.trim(),
+    ethnie:document.getElementById('f-ethnie').value.trim(),
+    baptise:document.getElementById('f-baptise').value,
+    niveau:document.getElementById('f-niveau').value,
+    profession:document.getElementById('f-profession').value.trim(),
+    secteur:document.getElementById('f-secteur').value.trim(),
+    situationMatri:document.getElementById('f-situation').value,
+    tel,
+    contacts:document.getElementById('f-contacts').value.trim(),
+    ddn, eglise:document.getElementById('f-eglise').value.trim(),
+    raison:document.getElementById('f-raison').value.trim(),
+    photo:photoData, dateInscription:new Date().toISOString(), presences:[]
+  };
+  showToast('⏳ Enregistrement...');
+  const ok=await fbSave(COL.membres,membre);
+  if(ok){
+    membres.unshift(membre);
+    ['f-numero','f-nom','f-ethnie','f-profession','f-secteur','f-tel','f-contacts','f-jour','f-mois','f-annee','f-eglise','f-raison'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('f-baptise').value='Non baptisé';
+    document.getElementById('f-niveau').value='';
+    document.getElementById('f-situation').value='';
+    photoData=null;
+    document.getElementById('photo-preview').innerHTML='📷';
+    showToast('✓ '+nom+' inscrit !');
+    renderAccueil();
+    setTimeout(()=>goPage('membres',document.querySelectorAll('.nav-tab')[2]),800);
+  }
+}
+
+// ── Accueil ───────────────────────────────────────────────────────────
+function renderAccueil(){
+  document.getElementById('stat-total').textContent=membres.length;
+  document.getElementById('stat-sessions').textContent=sessions.length;
+  const reg=membres.filter(m=>{
+    if(!m.presences||!m.presences.length||!sessions.length) return false;
+    return m.presences.filter(p=>p.statut==='present').length/sessions.length>=0.75;
+  }).length;
+  document.getElementById('stat-reguliers').textContent=reg;
+  const list=document.getElementById('recents-list');
+  if(!membres.length){list.innerHTML=`<div class="empty-state"><span class="icon">🕊️</span><p>Aucune inscription</p></div>`;return;}
+  list.innerHTML=membres.slice(0,3).map(m=>membreCardHTML(m)).join('');
+}
+
+// ── Membres ───────────────────────────────────────────────────────────
+function renderMembres(filtre=''){
+  const list=document.getElementById('membres-list');
+  const vis=membres.filter(m=>m.nom.toLowerCase().includes(filtre.toLowerCase()));
+  if(!vis.length){list.innerHTML=`<div class="empty-state"><span class="icon">🕊️</span><p>${filtre?'Aucun résultat':'Aucun inscrit'}</p></div>`;return;}
+  list.innerHTML=vis.map(m=>membreCardHTML(m)).join('');
+}
+window.filtrerMembres=function(){ renderMembres(document.getElementById('search-input').value); }
+
+function membreCardHTML(m){
+  const{classe,badge}=regularite(m);
+  const ini=m.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  const avatar=m.photo?`<img src="${m.photo}">`:ini;
+  return `<div class="membre-card ${classe}" onclick="ouvrirProfil(${m.id})">
+    <div class="membre-avatar">${avatar}</div>
+    <div class="membre-info">
+      <div class="membre-nom">${esc(m.nom)}</div>
+      <div class="membre-meta">${esc(m.tel||'—')} · ${new Date(m.dateInscription).toLocaleDateString('fr-FR')}</div>
+    </div>
+    <span class="badge ${badge.cls}">${badge.txt}</span>
+  </div>`;
+}
+
+function regularite(m){
+  if(!sessions.length||!m.presences||!m.presences.length) return{classe:'',badge:{cls:'badge-blue',txt:'Nouveau'}};
+  const taux=m.presences.filter(p=>p.statut==='present').length/sessions.length;
+  if(taux>=0.75) return{classe:'regulier',badge:{cls:'badge-green',txt:'Régulier ✓'}};
+  if(taux>=0.40) return{classe:'irregulier',badge:{cls:'badge-orange',txt:'Irrégulier'}};
+  return{classe:'absent',badge:{cls:'badge-red',txt:'Peu présent'}};
+}
+
+// ── Présence ──────────────────────────────────────────────────────────
+// ── Présence ──────────────────────────────────────────────────────────
+window.demarrerPresence=function(){
+  goPage('presence',document.querySelectorAll('.nav-tab')[3]);
+  document.getElementById('p-date').value=new Date().toISOString().split('T')[0];
+}
+window.creerSession=function(){
+  const date=document.getElementById('p-date').value;
+  const theme=document.getElementById('p-theme').value.trim()||'Cours de baptême';
+  if(!date){showToast('⚠ Choisissez une date');return;}
+  if(!membres.length){showToast('⚠ Aucun inscrit');return;}
+  sessionEnCours={id:Date.now(),date,theme,presences:[]};
+  document.getElementById('sess-date-lbl').textContent=formatDate(date);
+  document.getElementById('sess-theme-lbl').textContent=theme;
+  document.getElementById('session-active').style.display='block';
+  document.getElementById('appel-list').innerHTML=membres.map(m=>`
+    <div class="presence-row">
+      <div class="membre-avatar" style="width:38px;height:38px;font-size:1rem;flex-shrink:0">${m.photo?`<img src="${m.photo}">`:m.nom.substring(0,2).toUpperCase()}</div>
+      <div class="presence-name">${esc(m.nom)}</div>
+      <div class="presence-btns">
+        <button class="p-btn" id="pb-p-${m.id}" onclick="marquer(${m.id},'present')">✓</button>
+        <button class="p-btn" id="pb-a-${m.id}" onclick="marquer(${m.id},'absent')">✗</button>
+      </div>
+    </div>`).join('');
+}
+
+window.marquer=function(mid,statut){
+  if(!sessionEnCours) return;
+  if(statut==='absent'){
+    const m=membres.find(x=>x.id===mid);
+    ouvrirJustification(mid, m?m.nom:'');
+    return;
+  }
+  const ex=sessionEnCours.presences.find(p=>p.membreId===mid);
+  if(ex){ex.statut=statut;ex.justification='';}
+  else sessionEnCours.presences.push({membreId:mid,statut,justification:''});
+  document.getElementById('pb-p-'+mid).className='p-btn present';
+  document.getElementById('pb-a-'+mid).className='p-btn';
+}
+
+window.ouvrirJustification=function(mid,nom){
+  const overlay=document.createElement('div');
+  overlay.id='justif-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(3px)';
+  overlay.innerHTML=`
+    <div style="background:#fff;border-radius:20px;padding:1.5rem;width:100%;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,0.3)">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:0.3rem">✗ Absence de ${esc(nom)}</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem">Veuillez justifier l'absence</div>
+      <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem">
+        ${['Maladie','Voyage','Travail','Deuil','Pas de raison communiquée','Autre'].map(r=>
+          `<button onclick="choisirJustif('${r}')" style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:0.7rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;color:var(--text);cursor:pointer;text-align:left">${r}</button>`
+        ).join('')}
+      </div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">Autre justification</div>
+        <textarea id="justif-texte" placeholder="Écris une justification…" style="width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:0.7rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);outline:none;resize:none;height:80px"></textarea>
+      </div>
+      <div style="display:flex;gap:0.6rem">
+        <button onclick="fermerJustification()" style="flex:1;padding:0.75rem;border:1.5px solid var(--border);background:transparent;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;color:var(--text)">Annuler</button>
+        <button onclick="validerJustif(${mid})" style="flex:2;padding:0.75rem;border:none;background:linear-gradient(135deg,var(--red),#FF6B6B);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;color:#fff">✗ Confirmer l'absence</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+window.choisirJustif=function(raison){ document.getElementById('justif-texte').value=raison; }
+window.fermerJustification=function(){ const o=document.getElementById('justif-overlay'); if(o) o.remove(); }
+window.validerJustif=function(mid){
+  const justification=document.getElementById('justif-texte').value.trim()||'Pas de raison communiquée';
+  const ex=sessionEnCours.presences.find(p=>p.membreId===mid);
+  if(ex){ex.statut='absent';ex.justification=justification;}
+  else sessionEnCours.presences.push({membreId:mid,statut:'absent',justification});
+  document.getElementById('pb-p-'+mid).className='p-btn';
+  document.getElementById('pb-a-'+mid).className='p-btn absent';
+  const row=document.getElementById('pb-a-'+mid).closest('.presence-row');
+  let justifEl=row.querySelector('.justif-label');
+  if(!justifEl){justifEl=document.createElement('div');justifEl.className='justif-label';justifEl.style.cssText='font-size:0.7rem;color:var(--red);margin-top:0.2rem';row.querySelector('.presence-name').appendChild(justifEl);}
+  justifEl.innerHTML=`📝 ${justification}`;
+  fermerJustification();
+  showToast('✗ Absence justifiée !');
+}
+
+window.cloturerSession=async function(){
+  if(!sessionEnCours) return;
+  sessionEnCours.presences.forEach(p=>{
+    const m=membres.find(x=>x.id===p.membreId);
+    if(m){m.presences=(m.presences||[]).filter(x=>x.sessionId!==sessionEnCours.id);m.presences.push({sessionId:sessionEnCours.id,statut:p.statut,justification:p.justification||''});}
+  });
+  await fbSave(COL.sessions,sessionEnCours);
+  sessions.push(sessionEnCours);
+  document.getElementById('session-active').style.display='none';
+  document.getElementById('p-date').value='';
+  document.getElementById('p-theme').value='';
+  sessionEnCours=null;
+  renderHistSessions(); renderAccueil();
+  showToast('✓ Séance sauvegardée !');
+}
+
+function renderHistSessions(){
+  const list=document.getElementById('hist-sessions-list');
+  if(!sessions.length){list.innerHTML=`<div class="empty-state"><span class="icon">📋</span><p>Aucune séance</p></div>`;return;}
+  list.innerHTML=[...sessions].reverse().map(s=>{
+    const presents=s.presences.filter(p=>p.statut==='present');
+    const absents=s.presences.filter(p=>p.statut==='absent');
+    const nonMarques=membres.filter(m=>!s.presences.find(p=>p.membreId===m.id));
+
+    const presentNoms=presents.map(p=>{
+      const m=membres.find(x=>x.id===p.membreId);
+      return m?`<span style="display:inline-flex;align-items:center;background:rgba(46,158,107,0.1);color:var(--green);border-radius:20px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;margin:0.2rem">✓ ${esc(m.nom)}</span>`:'';
+    }).join('');
+
+    const absentNoms=absents.map(p=>{
+      const m=membres.find(x=>x.id===p.membreId);
+      return m?`<span style="display:inline-flex;align-items:center;background:rgba(224,80,80,0.1);color:var(--red);border-radius:20px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;margin:0.2rem">✗ ${esc(m.nom)}${p.justification?' ('+esc(p.justification)+')':''}</span>`:'';
+    }).join('');
+
+    const nonMarquesNoms=nonMarques.map(m=>`
+      <span style="display:inline-flex;align-items:center;background:rgba(90,120,117,0.1);color:var(--muted);border-radius:20px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;margin:0.2rem">— ${esc(m.nom)}</span>`
+    ).join('');
+
+    return `<div class="card" style="margin-bottom:0.7rem;padding:0.9rem 1rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem">
+        <div>
+          <div style="font-weight:700;font-size:0.9rem">${esc(s.theme)}</div>
+          <div style="font-size:0.72rem;color:var(--muted)">${formatDate(s.date)}</div>
+        </div>
+        <div style="display:flex;gap:0.3rem;align-items:center">
+          <span class="badge badge-green">${presents.length} ✓</span>
+          <span class="badge badge-red">${absents.length} ✗</span>
+          <button class="btn btn-sm" style="background:rgba(0,120,107,0.08);color:var(--g2);border:1.5px solid rgba(0,120,107,0.2);padding:0.3rem 0.6rem" onclick="modifierSession(${s.id})">✏️</button>
+          <button class="btn btn-sm btn-danger" style="padding:0.3rem 0.6rem" onclick="supprimerSession(${s.id})">🗑</button>
+        </div>
+      </div>
+      ${presents.length?`<div style="margin-bottom:0.6rem"><div style="font-size:0.68rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem">✓ Présents (${presents.length})</div><div style="display:flex;flex-wrap:wrap">${presentNoms}</div></div>`:''}
+      ${absents.length?`<div style="margin-bottom:0.6rem"><div style="font-size:0.68rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem">✗ Absents (${absents.length})</div><div style="display:flex;flex-wrap:wrap">${absentNoms}</div></div>`:''}
+      ${nonMarques.length?`<div><div style="font-size:0.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem">— Non marqués (${nonMarques.length})</div><div style="display:flex;flex-wrap:wrap">${nonMarquesNoms}</div></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+window.modifierSession=function(id){
+  const s=sessions.find(x=>x.id===id); if(!s) return;
+  const overlay=document.createElement('div');
+  overlay.id='edit-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)';
+  const presencesHTML=membres.map(m=>{
+    const p=s.presences.find(x=>x.membreId===m.id);
+    const statut=p?p.statut:'';
+    const justif=p&&p.justification?p.justification:'';
+    return `<div style="padding:0.7rem 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:${statut==='absent'?'0.5rem':'0'}">
+        <div style="font-size:0.88rem;font-weight:500;flex:1">${esc(m.nom)}</div>
+        <button id="sp-p-${m.id}" onclick="togglePresenceEdit(${s.id},${m.id},'present')" class="p-btn ${statut==='present'?'present':''}" style="padding:0.3rem 0.7rem">✓</button>
+        <button id="sp-a-${m.id}" onclick="togglePresenceEdit(${s.id},${m.id},'absent')" class="p-btn ${statut==='absent'?'absent':''}" style="padding:0.3rem 0.7rem">✗</button>
+      </div>
+      ${statut==='absent'?`<input type="text" id="justif-${m.id}" value="${esc(justif)}" placeholder="Justification…" style="width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.5rem 0.7rem;font-size:0.8rem;outline:none">`:''}
+    </div>`;
+  }).join('');
+  overlay.innerHTML=`
+    <div style="background:#fff;border-radius:20px 20px 0 0;width:100%;max-height:92vh;overflow-y:auto;padding:1.5rem 1.2rem 2rem">
+      <div style="width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 1.2rem"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:1rem">✏️ Modifier la séance</div>
+      <div class="form-group"><label>Titre *</label><input type="text" id="es-titre" value="${esc(s.theme)}"></div>
+      <div class="form-group"><label>Date *</label><input type="date" id="es-date" value="${s.date}"></div>
+      <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.7rem">👥 Présences</div>
+      <div id="presences-edit">${presencesHTML}</div>
+      <div style="display:flex;gap:0.6rem;margin-top:1rem">
+        <button onclick="fermerOverlay()" class="btn btn-outline" style="font-size:0.85rem">Annuler</button>
+        <button onclick="sauvegarderSession(${id})" class="btn btn-primary">✓ Sauvegarder</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  window._sessionEnEdition=JSON.parse(JSON.stringify(s));
+}
+
+window.togglePresenceEdit=function(sid,mid,statut){
+  if(!window._sessionEnEdition) return;
+  const s=window._sessionEnEdition;
+  const ex=s.presences.find(p=>p.membreId===mid);
+  if(ex){ex.statut=statut;if(statut==='present') ex.justification='';}
+  else s.presences.push({membreId:mid,statut,justification:''});
+  document.getElementById('sp-p-'+mid).className='p-btn'+(statut==='present'?' present':'');
+  document.getElementById('sp-a-'+mid).className='p-btn'+(statut==='absent'?' absent':'');
+  const presEdit=document.getElementById('presences-edit');
+  const existing=document.getElementById('justif-'+mid);
+  if(existing) existing.remove();
+  if(statut==='absent'){
+    const parent=document.getElementById('sp-a-'+mid).closest('div').parentElement;
+    const inp=document.createElement('input');
+    inp.type='text'; inp.id='justif-'+mid;
+    inp.placeholder='Justification…';
+    inp.style.cssText='width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.5rem 0.7rem;font-size:0.8rem;outline:none;margin-top:0.5rem';
+    parent.appendChild(inp);
+  }
+}
+
+window.sauvegarderSession=async function(id){
+  const s=sessions.find(x=>x.id===id); if(!s) return;
+  const titre=document.getElementById('es-titre').value.trim();
+  const date=document.getElementById('es-date').value;
+  if(!titre||!date){showToast('⚠ Titre et date obligatoires');return;}
+  s.theme=titre; s.date=date;
+  if(window._sessionEnEdition){
+    s.presences=window._sessionEnEdition.presences;
+    s.presences.forEach(p=>{
+      const justifEl=document.getElementById('justif-'+p.membreId);
+      if(justifEl) p.justification=justifEl.value.trim();
+    });
+  }
+  await fbSave(COL.sessions,s);
+  fermerOverlay(); renderHistSessions();
+  showToast('✓ Séance modifiée !');
+}
+
+window.supprimerSession=async function(id){
+  if(!confirm('Supprimer cette séance ?')) return;
+  await fbDelete(COL.sessions,id);
+  sessions=sessions.filter(s=>s.id!==id);
+  renderHistSessions(); renderAccueil();
+  showToast('✓ Séance supprimée !');
+}
+
+window.fermerOverlay=function(){ const o=document.getElementById('edit-overlay'); if(o) o.remove(); }
+
+// ── Profil ────────────────────────────────────────────────────────────
+window.ouvrirProfil=function(id){
+  const m=membres.find(x=>x.id===id); if(!m) return;
+  const ini=m.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  const avatar=m.photo?`<img src="${m.photo}">`:ini;
+  const nbP=(m.presences||[]).filter(p=>p.statut==='present').length;
+  const taux=sessions.length?Math.round((nbP/sessions.length)*100):0;
+  const{badge}=regularite(m);
+  const barColor=taux>=75?'var(--green)':taux>=40?'var(--orange)':'var(--red)';
+  const histHTML=sessions.length?[...sessions].reverse().map(s=>{
+    const p=(m.presences||[]).find(x=>x.sessionId===s.id);
+    const statut=p?(p.statut==='present'?'✓ Présent':'✗ Absent'):'— Non marqué';
+    const color=p?(p.statut==='present'?'var(--green)':'var(--red)'):'var(--muted)';
+    return `<div class="hist-row"><span>${esc(s.theme)} · ${formatDate(s.date)}</span><span style="color:${color};font-weight:600">${statut}</span></div>`;
+  }).join(''):'<p style="color:var(--muted);font-size:0.85rem">Aucune séance encore</p>';
+
+  document.getElementById('profil-content').innerHTML=`
+    <div class="profil-top">
+      <div class="profil-avatar">${avatar}</div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700">${esc(m.nom)}</div>
+        <div style="font-size:0.75rem;color:var(--muted)">Inscrit le ${new Date(m.dateInscription).toLocaleDateString('fr-FR')}</div>
+        <span class="badge ${badge.cls}" style="margin-top:0.4rem;display:inline-block">${badge.txt}</span>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><label>N° Inscription</label><span>${esc(m.numero||'—')}</span></div>
+      <div class="info-item"><label>Téléphone</label><span>${esc(m.tel||'—')}</span></div>
+      <div class="info-item"><label>Date de naissance</label><span>${m.ddn?formatDate(m.ddn):'—'}</span></div>
+      <div class="info-item"><label>Ethnie</label><span>${esc(m.ethnie||'—')}</span></div>
+      <div class="info-item"><label>Baptême</label><span>${esc(m.baptise||'—')}</span></div>
+      <div class="info-item"><label>Niveau scolaire</label><span>${esc(m.niveau||'—')}</span></div>
+      <div class="info-item"><label>Profession</label><span>${esc(m.profession||'—')}</span></div>
+      <div class="info-item"><label>Secteur</label><span>${esc(m.secteur||'—')}</span></div>
+      <div class="info-item"><label>Situation matrimoniale</label><span>${esc(m.situationMatri||'—')}</span></div>
+      <div class="info-item"><label>Contacts</label><span>${esc(m.contacts||'—')}</span></div>
+      <div class="info-item" style="grid-column:1/-1"><label>Église / Quartier</label><span>${esc(m.eglise||'—')}</span></div>
+    </div>
+    ${m.raison?`<div style="background:var(--sky);border-radius:12px;padding:1rem;margin-bottom:1rem;border-left:3px solid var(--g2)"><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.3rem">Motivation au baptême</div><p style="font-size:0.88rem;font-style:italic">"${esc(m.raison)}"</p></div>`:''}
+    <div style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.3rem">
+        <span style="color:var(--muted)">Taux de présence</span>
+        <strong>${taux}% (${nbP}/${sessions.length})</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${taux}%;background:${barColor}"></div></div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:0.7rem">Historique des présences</div>
+    ${histHTML}
+    <div class="action-btns">
+      <button class="btn btn-outline btn-sm" onclick="fermerProfil()">✕ Fermer</button>
+      <button class="btn btn-edit btn-sm" onclick="ouvrirEdition(${m.id})">✏️ Modifier</button>
+      <button class="btn btn-danger btn-sm" onclick="supprimerMembre(${m.id})">🗑 Supprimer</button>
+    </div>`;
+  document.getElementById('profil-modal').classList.add('open');
+}
+
+// ── Edition ───────────────────────────────────────────────────────────
+window.ouvrirEdition=function(id){
+  const m=membres.find(x=>x.id===id); if(!m) return;
+  const dParts=m.ddn?m.ddn.split('-'):['','',''];
+  document.getElementById('profil-content').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:1.2rem">✏️ Modifier le profil</div>
+    <div class="form-group"><label>Nom complet *</label><input type="text" id="e-nom" value="${esc(m.nom)}"></div>
+    <div class="form-group"><label>Téléphone</label><input type="tel" id="e-tel" value="${esc(m.tel||'')}"></div>
+    <div class="form-group">
+      <label>Date de naissance</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:0.5rem">
+        <input type="number" id="e-jour" placeholder="Jour" min="1" max="31" value="${dParts[2]?parseInt(dParts[2]):''}">
+        <input type="number" id="e-mois" placeholder="Mois" min="1" max="12" value="${dParts[1]?parseInt(dParts[1]):''}">
+        <input type="number" id="e-annee" placeholder="Année" min="1924" max="2024" value="${dParts[0]||''}">
+      </div>
+    </div>
+    <div class="form-group"><label>Église / Quartier</label><input type="text" id="e-eglise" value="${esc(m.eglise||'')}"></div>
+    <div class="form-group"><label>Motivation au baptême</label><textarea id="e-raison">${esc(m.raison||'')}</textarea></div>
+    <div class="action-btns">
+      <button class="btn btn-outline btn-sm" onclick="ouvrirProfil(${m.id})">← Retour</button>
+      <button class="btn btn-primary" onclick="sauvegarderEdition(${m.id})">✓ Sauvegarder</button>
+    </div>`;
+}
+
+window.sauvegarderEdition=async function(id){
+  const m=membres.find(x=>x.id===id); if(!m) return;
+  const nom=document.getElementById('e-nom').value.trim();
+  if(!nom){showToast('⚠ Le nom est obligatoire');return;}
+  const j=document.getElementById('e-jour').value;
+  const mo=document.getElementById('e-mois').value;
+  const a=document.getElementById('e-annee').value;
+  m.nom    = nom;
+  m.tel    = document.getElementById('e-tel').value.trim();
+  m.ddn    = j&&mo&&a?`${a}-${String(mo).padStart(2,'0')}-${String(j).padStart(2,'0')}`:m.ddn;
+  m.eglise = document.getElementById('e-eglise').value.trim();
+  m.raison = document.getElementById('e-raison').value.trim();
+  showToast('⏳ Sauvegarde...');
+  const ok=await fbSave(COL.membres,m);
+  if(ok){
+    showToast('✓ Profil modifié avec succès !');
+    renderMembres(); renderAccueil();
+    setTimeout(()=>ouvrirProfil(id),600);
+  }
+}
+
+window.fermerProfil=function(){ document.getElementById('profil-modal').classList.remove('open'); }
+window.supprimerMembre=async function(id){
+  if(!confirm('Supprimer ce catéchumène ?')) return;
+  await fbDelete(COL.membres,id);
+  membres=membres.filter(m=>m.id!==id);
+  fermerProfil(); renderMembres(); renderAccueil();
+  showToast('✓ Membre supprimé !');
+}
+document.getElementById('profil-modal').addEventListener('click',function(e){if(e.target===this)fermerProfil();});
+
+// ── Utils ─────────────────────────────────────────────────────────────
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function formatDate(d){if(!d)return'—';const[y,mo,day]=d.split('-');return`${parseInt(day)} ${['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'][parseInt(mo)-1]} ${y}`;}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+document.getElementById('p-date').value=new Date().toISOString().split('T')[0];
+init();
+</script>
+</body>
+</html>
